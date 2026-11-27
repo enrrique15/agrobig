@@ -21,6 +21,7 @@ class ProductPriceTableList extends TableWidget
         return $table
             // 🚀 TIP: Agregamos ->with('prices') para evitar el problema de consultas N+1 y hacer la tabla más rápida
             ->query(fn(): Builder => Product::query()->with('prices'))
+            ->defaultSort('sort_order', 'asc')
             ->columns([
                 ImageColumn::make('image')
                     ->imageHeight(40)

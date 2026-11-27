@@ -24,7 +24,7 @@ class ProductController extends Controller
         $hasDateFilters = $startDate || $endDate;
 
         $query = Product::query();
-        $query->orderBy('id', 'desc');
+        $query->orderBy('sort_order', 'asc')->orderBy('id', 'desc');
 
         if ($productId) {
             $query->where('id', $productId);
@@ -62,7 +62,9 @@ class ProductController extends Controller
 
     public function products()
     {
-        $products = Product::with('latestPrice')->paginate(50);
+        $products = Product::with('latestPrice')
+            ->orderBy('sort_order', 'asc')
+            ->paginate(50);
 
         return response()->json([
             'status' => 'success',

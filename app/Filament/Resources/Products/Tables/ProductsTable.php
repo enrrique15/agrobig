@@ -2,19 +2,17 @@
 
 namespace App\Filament\Resources\Products\Tables;
 
-use Dom\Text;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\ImageColumn;
-use Filament\Actions\Action;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\DatePicker;
-use Filament\Tables\Columns\Layout\Split;
-use Filament\Tables\Columns\Layout\Stack;
-use Filament\Tables\Columns\Layout\Panel;
+use Filament\Forms\Components\TextInput;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
 class ProductsTable
@@ -22,7 +20,13 @@ class ProductsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('sort_order', 'asc')
+            ->reorderable('sort_order')
             ->columns([
+                TextColumn::make('sort_order')
+                    ->label('Orden')
+                    ->numeric()
+                    ->sortable(),
                 ImageColumn::make('image')
                     ->imageHeight(40)
                     ->disk('public')
@@ -33,7 +37,17 @@ class ProductsTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('name')
+                    ->label('Nombre')
                     ->searchable(),
+                TextColumn::make('sku')
+                    ->label('SKU')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('brand')
+                    ->label('Marca')
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('presentation')
                     ->label('Presentación')
                     ->searchable()
@@ -51,12 +65,24 @@ class ProductsTable
                     ->sortable()
                     ->badge()
                     ->color('success'),
+                IconColumn::make('is_active')
+                    ->label('Activo')
+                    ->boolean()
+                    ->sortable(),
+                IconColumn::make('is_featured')
+                    ->label('Destacado')
+                    ->boolean()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('description')
                     ->limit(50)
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                TernaryFilter::make('is_active')
+                    ->label('Activo en tienda'),
+                TernaryFilter::make('is_featured')
+                    ->label('Destacado'),
             ])
             ->recordActions([
                 EditAction::make(),
