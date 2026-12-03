@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Product;
+use App\Support\PriceAnalytics;
 use Filament\Actions\BulkActionGroup;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -19,8 +20,13 @@ class ProductPriceTableList extends TableWidget
     public function table(Table $table): Table
     {
         return $table
-            // 🚀 TIP: Agregamos ->with('prices') para evitar el problema de consultas N+1 y hacer la tabla más rápida
-            ->query(fn(): Builder => Product::query()->with('prices'))
+            ->query(fn (): Builder => Product::query()->with([
+                'latestPrice',
+                'prices' => fn ($q) => $q
+                    ->whereDate('effective_date', '>=', now()->subMonths(3)->toDateString())
+                    ->orderBy('effective_date', 'asc')
+                    ->orderBy('id', 'asc'),
+            ]))
             ->defaultSort('sort_order', 'asc')
             ->columns([
                 ImageColumn::make('image')
@@ -40,55 +46,26 @@ class ProductPriceTableList extends TableWidget
                     ->money('BOB')
                     ->sortable(),
 
-                // 🚀 NUEVA COLUMNA: VARIACIÓN PORCENTUAL
+                // 🚀 NUEVA COLUMNA: VARIACIÓN PORCENTUAL (vs. precio anterior)
                 TextColumn::make('variacion')
                     ->label('Variación')
-                    ->getStateUsing(function (Product $record) {
-                        // Obtenemos los últimos 2 precios
-                        $prices = $record->prices->sortByDesc('effective_date')->take(2)->values();
-
-                        if ($prices->count() < 2) {
-                            return '0.00%';
-                        }
-
-                        $latest = $prices[0]->price;
-                        $previous = $prices[1]->price;
-
-                        if ($previous == 0) return '0.00%'; // Evitar división por cero
-
-                        $change = (($latest - $previous) / $previous) * 100;
-                        $prefix = $change > 0 ? '+' : '';
-
-                        return $prefix . number_format($change, 2) . '%';
-                    })
+                    ->getStateUsing(fn (Product $record): string => PriceAnalytics::variation($record->prices)['formatted'])
                     ->badge()
                     ->color(function (string $state) {
-                        if (str_starts_with($state, '+')) return 'success'; // Sube -> Verde
-                        if (str_starts_with($state, '-')) return 'danger';  // Baja -> Rojo
-                        return 'gray'; // Sin cambios -> Gris
+                        if (str_starts_with($state, '+')) return 'danger';  // Sube -> Rojo
+                        if (str_starts_with($state, '-')) return 'success'; // Baja -> Verde
+                        return 'warning'; // Sin cambios -> Amarillo
                     }),
 
-                // 🚀 NUEVA COLUMNA: TENDENCIA
+                // 🚀 NUEVA COLUMNA: TENDENCIA (Regresión lineal últimos 3 meses)
                 TextColumn::make('tendencia')
                     ->label('Tendencia')
-                    ->getStateUsing(function (Product $record) {
-                        $prices = $record->prices->sortByDesc('effective_date')->take(2)->values();
-
-                        if ($prices->count() < 2) return 'Estable';
-
-                        $latest = $prices[0]->price;
-                        $previous = $prices[1]->price;
-
-                        if ($latest > $previous) return 'Al alza';
-                        if ($latest < $previous) return 'A la baja';
-
-                        return 'Estable';
-                    })
+                    ->getStateUsing(fn (Product $record): string => PriceAnalytics::trend($record->prices)['label'])
                     ->badge()
                     ->color(fn(string $state): string => match ($state) {
-                        'Al alza' => 'success',
-                        'A la baja' => 'danger',
-                        default => 'gray',
+                        'Al alza' => 'danger',
+                        'A la baja' => 'success',
+                        default => 'warning',
                     })
                     ->icon(fn(string $state): string => match ($state) {
                         'Al alza' => 'heroicon-m-arrow-trending-up',

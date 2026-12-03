@@ -35,12 +35,15 @@ class ProductPriceChart extends ChartWidget
             return ['datasets' => [], 'labels' => []];
         }
 
-        // Consultamos aplicando el filtro de producto y el rango de fechas opcional
+        // Consultamos aplicando el rango de fechas o los últimos 3 meses por defecto
+        $hasDateFilters = $startDate || $endDate;
+
         $prices = Price::where('product_id', $productId)
-            ->when($startDate, fn(Builder $q) => $q->whereDate('effective_date', '>=', $startDate))
-            ->when($endDate, fn(Builder $q) => $q->whereDate('effective_date', '<=', $endDate))
+            ->when($hasDateFilters && $startDate, fn (Builder $q) => $q->whereDate('effective_date', '>=', $startDate))
+            ->when($hasDateFilters && $endDate, fn (Builder $q) => $q->whereDate('effective_date', '<=', $endDate))
+            ->when(! $hasDateFilters, fn (Builder $q) => $q->whereDate('effective_date', '>=', now()->subMonths(3)->toDateString()))
             ->orderBy('effective_date', 'asc')
-            ->take(30)
+            ->orderBy('id', 'asc')
             ->get();
 
         $data = $prices->pluck('price')->toArray();

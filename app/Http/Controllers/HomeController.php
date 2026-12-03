@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\Service;
+use App\Models\Slider;
 use App\Models\StoreSetting;
 use Illuminate\View\View;
 
@@ -13,6 +14,16 @@ class HomeController extends Controller
 {
     public function index(): View
     {
+        $sliders = Slider::active()
+            ->ordered()
+            ->get();
+
+        $monitorProducts = Product::active()
+            ->select('id', 'name', 'abreviation')
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('name', 'asc')
+            ->get();
+
         $featuredProducts = Product::active()
             ->with(['category', 'latestPrice'])
             ->orderByDesc('is_featured')
@@ -23,14 +34,14 @@ class HomeController extends Controller
         $productCategories = Category::forProducts()
             ->active()
             ->ordered()
-            ->withCount(['products' => fn ($q) => $q->active()])
+            ->withCount(['products' => fn($q) => $q->active()])
             ->limit(6)
             ->get();
 
         $services = Service::active()
             ->orderByDesc('is_featured')
             ->ordered()
-            ->limit(3)
+            ->limit(6)
             ->get();
 
         $latestPosts = Post::published()
@@ -47,8 +58,11 @@ class HomeController extends Controller
         $whatsappDefaultMessage = StoreSetting::get('whatsapp_default_message') ?: 'Hola, me comunico desde la web para solicitar información.';
         $cleanWhatsapp = preg_replace('/[^0-9]/', '', (string) $storeWhatsapp) ?: '59170000000';
         $whatsappUrl = 'https://wa.me/' . $cleanWhatsapp . '?text=' . rawurlencode((string) $whatsappDefaultMessage);
+        $wholesaleWhatsappUrl = 'https://wa.me/' . $cleanWhatsapp . '?text=' . rawurlencode('Hola, necesito consultar los precios al por mayor.');
 
         return view('home', compact(
+            'sliders',
+            'monitorProducts',
             'featuredProducts',
             'productCategories',
             'services',
@@ -58,6 +72,7 @@ class HomeController extends Controller
             'homeDescription',
             'homeKeywords',
             'whatsappUrl',
+            'wholesaleWhatsappUrl',
         ));
     }
 }

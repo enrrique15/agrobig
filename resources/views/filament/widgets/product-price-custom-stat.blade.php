@@ -27,7 +27,7 @@
                 @if($trend !== 'none')
                     <div style="
                         display: flex; align-items: center; gap: 0.25rem; font-weight: 700; font-size: 1.125rem;
-                        color: {{ $trend === 'up' ? '#6ee7b7' : '#fca5a5' }};
+                        color: {{ $trend === 'up' ? '#fca5a5' : '#6ee7b7' }};
                     ">
                         <svg style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             @if($trend === 'up')
@@ -60,9 +60,9 @@
             {{-- Círculo con el icono dinámico --}}
             <div style="
                 display: flex; height: 2rem; width: 2rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 9999px; 
-                background-color: {{ $trend === 'up' ? 'rgba(16, 185, 129, 0.2)' : ($trend === 'down' ? 'rgba(239, 68, 68, 0.2)' : 'rgba(156, 163, 175, 0.2)') }}; 
-                color: {{ $trend === 'up' ? '#004b16' : ($trend === 'down' ? '#810000' : '#d1d5db') }}; 
-                border: 1px solid {{ $trend === 'up' ? 'rgba(16, 185, 129, 0.3)' : ($trend === 'down' ? 'rgba(239, 68, 68, 0.3)' : 'rgba(156, 163, 175, 0.3)') }};
+                background-color: {{ $trend === 'up' ? 'rgba(239, 68, 68, 0.2)' : ($trend === 'down' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(245, 158, 11, 0.2)') }}; 
+                color: {{ $trend === 'up' ? '#810000' : ($trend === 'down' ? '#004b16' : '#92400e') }}; 
+                border: 1px solid {{ $trend === 'up' ? 'rgba(239, 68, 68, 0.3)' : ($trend === 'down' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.35)') }};
             ">
                 <svg style="width: 1rem; height: 1rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     @if($trend === 'up')
@@ -77,7 +77,7 @@
             
             {{-- Texto descriptivo dinámico --}}
             <div style="font-size: 0.75rem; line-height: 1rem;">
-                <p style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.025em; color: {{ $trend === 'up' ? '#004b16' : ($trend === 'down' ? '#810000' : '#d1d5db') }}; margin: 0;">
+                <p style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.025em; color: {{ $trend === 'up' ? '#810000' : ($trend === 'down' ? '#004b16' : '#92400e') }}; margin: 0;">
                     <span style="color: black">TENDENCIA GENERAL:</span> <span>{{ $trendTitle }}</span>
                 </p>
                 <p style="color: rgba(0, 0, 0, 0.8); margin-top: 0.125rem; margin-bottom: 0; line-height: 1.25rem;">

@@ -23,7 +23,7 @@ class ProductController extends Controller
 
         $hasDateFilters = $startDate || $endDate;
 
-        $query = Product::query();
+        $query = Product::active();
         $query->orderBy('sort_order', 'asc')->orderBy('id', 'desc');
 
         if ($productId) {
@@ -34,28 +34,22 @@ class ProductController extends Controller
             'latestPrice',
             'prices' => function ($q) use ($startDate, $endDate, $hasDateFilters) {
                 if ($hasDateFilters) {
-
                     if ($startDate) {
                         $q->whereDate('effective_date', '>=', $startDate);
                     }
                     if ($endDate) {
                         $q->whereDate('effective_date', '<=', $endDate);
                     }
-                    $q->orderBy('effective_date', 'asc');
                 } else {
-
-                    $q->orderBy('effective_date', 'desc')->limit(6);
+                    // Por defecto: todos los precios de los últimos 3 meses
+                    $q->whereDate('effective_date', '>=', now()->subMonths(3)->toDateString());
                 }
-            }
+
+                $q->orderBy('effective_date', 'asc')->orderBy('id', 'asc');
+            },
         ]);
 
         $products = $query->paginate(50);
-        if (!$hasDateFilters) {
-            $products->getCollection()->transform(function ($product) {
-                $product->setRelation('prices', $product->prices->reverse()->values());
-                return $product;
-            });
-        }
 
         return ProductApiResource::collection($products);
     }

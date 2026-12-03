@@ -6,6 +6,7 @@ use Filament\Widgets\Widget; // 🚀 Cambiamos a Widget genérico
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use App\Models\Price;
 use App\Models\Product;
+use App\Support\PriceAnalytics;
 use Illuminate\Database\Eloquent\Builder;
 
 class ProductPriceStats extends Widget
@@ -33,39 +34,33 @@ class ProductPriceStats extends Widget
         $latestPrice = 0;
         $formattedPercentage = '0.00%';
         $trend = 'none'; // Valores: 'up', 'down', 'none'
-        $trendTitle = 'SIN VARIACIÓN';
-        $trendDescription = 'No hay suficientes datos para calcular una tendencia.';
+        $trendTitle = 'ESTABLE';
+        $trendDescription = 'Los precios se mantienen estables en el periodo analizado.';
 
         if ($productId) {
+            $hasDateFilters = $startDate || $endDate;
+
             $prices = Price::where('product_id', $productId)
-                ->when($startDate, fn(Builder $q) => $q->whereDate('effective_date', '>=', $startDate))
-                ->when($endDate, fn(Builder $q) => $q->whereDate('effective_date', '<=', $endDate))
-                ->orderBy('effective_date', 'desc')
-                ->take(2)
+                ->when($hasDateFilters && $startDate, fn (Builder $q) => $q->whereDate('effective_date', '>=', $startDate))
+                ->when($hasDateFilters && $endDate, fn (Builder $q) => $q->whereDate('effective_date', '<=', $endDate))
+                ->when(! $hasDateFilters, fn (Builder $q) => $q->whereDate('effective_date', '>=', now()->subMonths(3)->toDateString()))
+                ->orderBy('effective_date', 'asc')
+                ->orderBy('id', 'asc')
                 ->get();
 
             if ($prices->isNotEmpty()) {
-                $latestPrice = $prices->first()->price;
-
-                if ($prices->count() > 1) {
-                    $previousPrice = $prices->last()->price;
-                    
-                    if ($previousPrice > 0) {
-                        $percentageChange = (($latestPrice - $previousPrice) / $previousPrice) * 100;
-                        $formattedPercentage = number_format(abs($percentageChange), 2) . '%';
-
-                        if ($percentageChange > 0) {
-                            $trend = 'up';
-                            $trendTitle = 'AL ALZA';
-                            $trendDescription = 'El mercado muestra una tendencia creciente. Recomendamos anticipar compras.';
-                        } elseif ($percentageChange < 0) {
-                            $trend = 'down';
-                            $trendTitle = 'A LA BAJA';
-                            $trendDescription = 'El mercado muestra una tendencia decreciente. Buena oportunidad.';
-                        }
-                    }
-                }
+                $latestPrice = (float) $prices->last()->price;
+            } else {
+                $latestPrice = (float) (Price::where('product_id', $productId)->latest('effective_date')->value('price') ?? 0);
             }
+
+            $variationData = PriceAnalytics::variation($prices);
+            $trendData = PriceAnalytics::trend($prices);
+
+            $formattedPercentage = $variationData['value'];
+            $trend = $trendData['direction'] === 'stable' ? 'none' : $trendData['direction'];
+            $trendTitle = $trendData['text'];
+            $trendDescription = $trendData['description'];
         }
 
         // Retornamos las variables a la vista
