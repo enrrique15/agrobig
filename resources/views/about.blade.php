@@ -73,7 +73,7 @@ $values = [
         </nav>
 
         <div class="max-w-3xl">
-            <span class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-semibold uppercase tracking-wider bg-earth-600 text-white mb-4">
+            <span class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-white/95 text-emerald-900 shadow-xs mb-4">
                 AgroBig DATA S.R.L.
             </span>
 
@@ -82,7 +82,7 @@ $values = [
             </h1>
 
             <p class="mt-5 text-base sm:text-xl text-slate-100 leading-relaxed">
-                A través de una <strong class="text-white font-bold underline decoration-earth-400 decoration-2 underline-offset-4">NUTRICIÓN EQUILIBRADA</strong>, nuestros fertilizantes y bioestimulantes tienen la misión de nutrir los cultivos que alimentarán a la creciente población mundial.
+                A través de una <strong class="text-white font-bold underline decoration-emerald-400 decoration-2 underline-offset-4">NUTRICIÓN EQUILIBRADA</strong>, nuestros fertilizantes y bioestimulantes tienen la misión de nutrir los cultivos que alimentarán a la creciente población mundial.
             </p>
         </div>
     </div>

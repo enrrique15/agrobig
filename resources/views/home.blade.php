@@ -28,7 +28,7 @@
                 <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16">
                     <div class="max-w-2xl">
                         @if ($slide->badge)
-                        <span class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-semibold uppercase tracking-wider bg-earth-600 text-white mb-4">
+                        <span class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-white/95 text-emerald-800 shadow-xs mb-4">
                             {{ $slide->badge }}
                         </span>
                         @endif
@@ -111,7 +111,7 @@
                 Evolución y Monitor de Precios
             </h2>
         </div>
-        <span id="price-monitor-status" class="inline-flex items-center gap-2 text-xs font-semibold text-earth-700 bg-earth-50 border border-earth-200 px-3 py-1.5 rounded-full self-start sm:self-auto">
+        <span id="price-monitor-status" class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full self-start sm:self-auto">
             {{ ucfirst(now()->locale('es')->translatedFormat('F')) }} - Santa Cruz, Bolivia
         </span>
     </div>
@@ -438,7 +438,7 @@
                 @endif
 
                 @if ($product->is_featured)
-                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-earth-600 text-white shadow-xs">
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white shadow-xs">
                     Destacado
                 </span>
                 @endif
@@ -491,7 +491,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {{-- Eslogan, título y contenido --}}
             <div class="lg:col-span-8 space-y-4">
-                <p class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider text-white bg-earth-600">
+                <p class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider text-emerald-900 bg-white/95 shadow-xs">
                     Tenemos el fertilizante que un cultivo necesita
                 </p>
 
