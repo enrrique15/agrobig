@@ -66,7 +66,8 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-900">
     {{-- Navbar --}}
-    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+        <div class="h-1 w-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-earth-600"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="h-18 flex items-center justify-between gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
@@ -91,6 +92,10 @@
                     <a href="{{ route('home') }}"
                        class="px-3.5 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('home') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         Inicio
+                    </a>
+                    <a href="{{ route('about') }}"
+                       class="px-3.5 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('about') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                        Nosotros
                     </a>
                     <a href="{{ route('shop.index') }}"
                        class="px-3.5 py-2 rounded-lg text-sm font-semibold transition {{ request()->routeIs('shop.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
@@ -125,6 +130,7 @@
             {{-- Menú móvil desplegable --}}
             <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
                 <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('home') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700 hover:bg-slate-50' }}">Inicio</a>
+                <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('about') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700 hover:bg-slate-50' }}">Nosotros</a>
                 <a href="{{ route('shop.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('shop.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700 hover:bg-slate-50' }}">Tienda</a>
                 <a href="{{ route('services.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('services.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700 hover:bg-slate-50' }}">Servicios</a>
                 <a href="{{ route('blog.index') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('blog.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700 hover:bg-slate-50' }}">Blog</a>
@@ -142,7 +148,7 @@
     </main>
 
     {{-- Footer --}}
-    <footer class="mt-16 border-t border-slate-200 bg-white">
+    <footer class="mt-16 border-t-4 border-earth-600 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
                 {{-- Marca y redes --}}
@@ -167,6 +173,7 @@
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Navegación</h3>
                     <ul class="space-y-2 text-sm text-slate-600">
                         <li><a href="{{ route('home') }}" class="hover:text-emerald-700 transition">Inicio</a></li>
+                        <li><a href="{{ route('about') }}" class="hover:text-emerald-700 transition">Nosotros</a></li>
                         <li><a href="{{ route('shop.index') }}" class="hover:text-emerald-700 transition">Tienda</a></li>
                         <li><a href="{{ route('services.index') }}" class="hover:text-emerald-700 transition">Servicios</a></li>
                         <li><a href="{{ route('blog.index') }}" class="hover:text-emerald-700 transition">Blog</a></li>

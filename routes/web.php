@@ -7,6 +7,7 @@ use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::view('/nosotros', 'about')->name('about');
 
 // Tienda / Productos
 Route::prefix('productos')->name('shop.')->group(function () {

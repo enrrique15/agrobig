@@ -28,8 +28,7 @@
                 <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16">
                     <div class="max-w-2xl">
                         @if ($slide->badge)
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 backdrop-blur-xs mb-4">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-semibold uppercase tracking-wider bg-earth-600 text-white mb-4">
                             {{ $slide->badge }}
                         </span>
                         @endif
@@ -55,8 +54,8 @@
                             <a href="{{ $button['url'] }}"
                                 @if ($openNewTab) target="_blank" rel="noopener noreferrer" @endif
                                 class="{{ $isSecondary
-                                                   ? 'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/15 text-white font-semibold text-sm border border-white/25 hover:bg-white/25 backdrop-blur-xs transition'
-                                                   : 'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-400 shadow-lg shadow-emerald-950/30 transition' }}">
+                                                   ? 'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/15 text-white font-semibold text-sm border border-white/30 hover:bg-white/25 backdrop-blur-xs transition'
+                                                   : 'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-md transition' }}">
                                 {{ $button['label'] }}
                                 @if (! $isSecondary)
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -112,8 +111,7 @@
                 Evolución y Monitor de Precios
             </h2>
         </div>
-        <span id="price-monitor-status" class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 rounded-full self-start sm:self-auto">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="price-monitor-status" class="inline-flex items-center gap-2 text-xs font-semibold text-earth-700 bg-earth-50 border border-earth-200 px-3 py-1.5 rounded-full self-start sm:self-auto">
             {{ ucfirst(now()->locale('es')->translatedFormat('F')) }} - Santa Cruz, Bolivia
         </span>
     </div>
@@ -156,7 +154,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         {{-- Tarjeta verde estilo Dashboard --}}
         <div class="lg:col-span-1 rounded-2xl p-5 shadow-sm text-white flex flex-col justify-between min-h-[240px]"
-            style="background: linear-gradient(178deg, rgba(6, 78, 59, 1) 0%, rgb(5 125 88) 100%);">
+            style="background: linear-gradient(178deg, #0d4e27 0%, #159445 100%);">
             <div>
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-xs font-bold uppercase tracking-wider text-white/95">
@@ -440,7 +438,7 @@
                 @endif
 
                 @if ($product->is_featured)
-                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-amber-950">
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-earth-600 text-white shadow-xs">
                     Destacado
                 </span>
                 @endif
@@ -493,8 +491,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {{-- Eslogan, título y contenido --}}
             <div class="lg:col-span-8 space-y-4">
-                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-200 bg-emerald-500/20 border border-emerald-400/30 px-3.5 py-1.5 rounded-full backdrop-blur-xs">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <p class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider text-white bg-earth-600">
                     Tenemos el fertilizante que un cultivo necesita
                 </p>
 
@@ -518,7 +515,7 @@
                         Habla directamente con nuestro equipo técnico y recibe una recomendación para tu cultivo.
                     </p>
                     <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer"
-                       class="mt-5 w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-400 shadow-lg shadow-emerald-950/30 transition">
+                       class="mt-5 w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-md transition">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
                         </svg>
@@ -818,10 +815,10 @@
                                 label: 'Precio (Bs)',
                                 data,
                                 fill: 'start',
-                                backgroundColor: 'rgba(34, 197, 94, 0.15)',
-                                borderColor: 'rgb(22, 163, 74)',
+                                backgroundColor: 'rgba(21, 148, 69, 0.15)',
+                                borderColor: '#159445',
                                 borderWidth: 2.5,
-                                pointBackgroundColor: 'rgb(22, 163, 74)',
+                                pointBackgroundColor: '#159445',
                                 pointBorderColor: '#ffffff',
                                 pointBorderWidth: 1.5,
                                 pointRadius: 4,

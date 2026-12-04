@@ -9,6 +9,32 @@
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* Color principal de marca (#159445) - tonos naturales sin brillo fosforescente */
+    --color-emerald-50: #f3f7f4;
+    --color-emerald-100: #e2eee6;
+    --color-emerald-200: #c5decb;
+    --color-emerald-300: #99c4a6;
+    --color-emerald-400: #5ea376;
+    --color-emerald-500: #1b8c47;
+    --color-emerald-600: #159445;
+    --color-emerald-700: #117537;
+    --color-emerald-800: #0e5c2c;
+    --color-emerald-900: #0c4823;
+    --color-emerald-950: #082d16;
+
+    /* Color secundario de marca (#7c421d) */
+    --color-earth-50: #fbf6f1;
+    --color-earth-100: #f5e9dc;
+    --color-earth-200: #e9d0b8;
+    --color-earth-300: #d9ae89;
+    --color-earth-400: #c68557;
+    --color-earth-500: #a86234;
+    --color-earth-600: #7c421d;
+    --color-earth-700: #663518;
+    --color-earth-800: #542c15;
+    --color-earth-900: #462514;
+    --color-earth-950: #281308;
 }
 
 /* Rich HTML content styling for Filament RichEditor fields */
@@ -61,22 +87,22 @@
 }
 
 .rich-content a {
-    color: #059669;
+    color: #159445;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .rich-content a:hover {
-    color: #047857;
+    color: #7c421d;
 }
 
 .rich-content blockquote {
-    border-left: 4px solid #10b981;
-    background-color: #ecfdf5;
+    border-left: 4px solid #7c421d;
+    background-color: #fbf6f1;
     padding: 0.9rem 1.25rem;
     border-radius: 0 0.75rem 0.75rem 0;
     margin: 1.5rem 0;
-    color: #065f46;
+    color: #542c15;
     font-style: italic;
 }
 

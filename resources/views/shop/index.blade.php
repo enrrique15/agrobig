@@ -194,7 +194,7 @@
                                     @endif
 
                                     @if ($product->is_featured)
-                                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950 shadow-xs">
+                                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide bg-earth-600 text-white shadow-xs">
                                             Destacado
                                         </span>
                                     @endif
