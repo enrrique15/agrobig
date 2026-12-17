@@ -40,7 +40,7 @@
         </nav>
 
         {{-- Hero del producto: izquierda información, derecha imagen + galería + lupa (en móvil imagen primero) --}}
-        <section class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 lg:p-10">
+        <section class="bg-white rounded-3xl border border-sand-200 shadow-xs p-6 sm:p-8 lg:p-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 {{-- Columna izquierda en desktop: Título, categoría, descripción corta, último precio, ficha y WhatsApp --}}
                 <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col">
@@ -52,7 +52,7 @@
                             </a>
                         @endif
                         @if ($product->is_featured)
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white">
                                 Destacado
                             </span>
                         @endif
@@ -83,8 +83,8 @@
                     @endif
 
                     {{-- Último precio --}}
-                    <div class="mt-6 p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                        <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Último precio registrado</span>
+                    <div class="mt-6 p-5 rounded-2xl bg-sand-100/80 border border-sand-200">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-earth-600">Último precio registrado</span>
                         @if ($product->latestPrice)
                             <div class="mt-1 flex items-baseline gap-3">
                                 <span class="text-3xl sm:text-4xl font-extrabold text-emerald-700">
@@ -170,8 +170,12 @@
 
         {{-- Descripción larga --}}
         @if ($product->long_description)
-            <section class="mt-10 bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 lg:p-10">
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 pb-4 border-b border-slate-100" style="font-family: var(--font-display);">
+            <section class="mt-10 bg-white rounded-3xl border border-sand-200 shadow-xs p-6 sm:p-8 lg:p-10">
+                <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-earth-600 mb-2">
+                    <span class="w-8 h-0.5 bg-earth-600 rounded-full"></span>
+                    Información técnica
+                </p>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 pb-4 border-b border-sand-200" style="font-family: var(--font-display);">
                     Descripción detallada
                 </h2>
                 <div class="mt-6 rich-content">
@@ -196,7 +200,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     @foreach ($relatedProducts as $related)
-                        <article class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-200 transition flex flex-col">
+                        <article class="group bg-white rounded-2xl border border-sand-200 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-300 transition flex flex-col">
                             <a href="{{ route('shop.show', $related->slug) }}" class="block aspect-[4/3] bg-slate-100 overflow-hidden">
                                 @if ($related->image)
                                     <img

@@ -73,16 +73,17 @@ $values = [
         </nav>
 
         <div class="max-w-3xl">
-            <span class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-white/95 text-emerald-900 shadow-xs mb-4">
+            <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-harvest-300 mb-4">
+                <span class="w-8 h-0.5 bg-harvest-400 rounded-full"></span>
                 AgroBig DATA S.R.L.
-            </span>
+            </p>
 
             <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight" style="font-family: var(--font-display);">
                 ¿Quiénes somos?
             </h1>
 
             <p class="mt-5 text-base sm:text-xl text-slate-100 leading-relaxed">
-                A través de una <strong class="text-white font-bold underline decoration-emerald-400 decoration-2 underline-offset-4">NUTRICIÓN EQUILIBRADA</strong>, nuestros fertilizantes y bioestimulantes tienen la misión de nutrir los cultivos que alimentarán a la creciente población mundial.
+                A través de una <strong class="text-white font-bold underline decoration-harvest-400 decoration-2 underline-offset-4">NUTRICIÓN EQUILIBRADA</strong>, nuestros fertilizantes y bioestimulantes tienen la misión de nutrir los cultivos que alimentarán a la creciente población mundial.
             </p>
         </div>
     </div>
@@ -94,9 +95,10 @@ $values = [
         {{-- Columna izquierda: Historia + Misión + Visión --}}
         <div class="lg:col-span-7 space-y-6">
             <div class="space-y-5">
-                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full">
+                <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-earth-600">
+                    <span class="w-8 h-0.5 bg-earth-600 rounded-full"></span>
                     Nuestra Historia
-                </span>
+                </p>
 
                 <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight" style="font-family: var(--font-display);">
                     La empresa que da vida a AgroBig DATA
@@ -123,9 +125,9 @@ $values = [
             </div>
 
             {{-- Misión --}}
-            <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-xs hover:border-emerald-200 transition">
+            <div class="bg-white rounded-2xl border border-sand-200 p-6 sm:p-7 shadow-xs hover:shadow-md transition">
                 <div class="flex items-center gap-3.5 mb-3">
-                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" />
                         </svg>
@@ -138,9 +140,9 @@ $values = [
             </div>
 
             {{-- Visión --}}
-            <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-xs hover:border-emerald-200 transition">
+            <div class="bg-white rounded-2xl border border-sand-200 p-6 sm:p-7 shadow-xs hover:shadow-md transition">
                 <div class="flex items-center gap-3.5 mb-3">
-                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-earth-600 text-white flex items-center justify-center shadow-xs shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -176,19 +178,23 @@ $values = [
 </section>
 
 {{-- 4. Lema y Valores --}}
-<section class="bg-white border-y border-slate-200/80 py-16 lg:py-20">
+<section class="bg-sand-100/80 border-y border-sand-200 py-16 lg:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Nuestros Valores</span>
-            <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight" style="font-family: var(--font-display);">
+            <p class="inline-flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-earth-600">
+                <span class="w-8 h-0.5 bg-earth-600 rounded-full"></span>
+                Nuestros Valores
+                <span class="w-8 h-0.5 bg-earth-600 rounded-full"></span>
+            </p>
+            <h2 class="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight" style="font-family: var(--font-display);">
                 Cultivamos conocimiento, cosechamos productividad, mejoramos vidas
             </h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($values as $index => $value)
-            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-6 hover:bg-white hover:border-emerald-200 hover:shadow-md transition {{ $index === 6 ? 'sm:col-span-2 lg:col-span-3 lg:max-w-xl lg:mx-auto w-full' : '' }}">
-                <div class="w-11 h-11 rounded-xl bg-emerald-600/10 text-emerald-700 flex items-center justify-center mb-4">
+            <div class="rounded-2xl bg-white border border-sand-200 p-6 shadow-xs hover:border-emerald-300 hover:shadow-md transition {{ $index === 6 ? 'sm:col-span-2 lg:col-span-3 lg:max-w-xl lg:mx-auto w-full' : '' }}">
+                <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-4 shadow-xs">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         {!! $value['icon'] !!}
                     </svg>
@@ -270,9 +276,10 @@ $values = [
             </div>
 
             <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
-                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full">
+                <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
+                    <span class="w-8 h-0.5 bg-emerald-600 rounded-full"></span>
                     Certificaciones y Cumplimiento
-                </span>
+                </p>
 
                 <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight" style="font-family: var(--font-display);">
                     Políticas de Seguridad, Salud y Medio Ambiente

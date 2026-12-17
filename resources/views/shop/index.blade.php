@@ -5,7 +5,7 @@
 
 @section('content')
     {{-- Header / Hero --}}
-    <section class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white">
+    <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
             <nav class="text-xs font-medium text-emerald-200 flex items-center gap-2 mb-4">
                 <a href="{{ route('home') }}" class="hover:text-white transition">Inicio</a>
@@ -19,6 +19,10 @@
 
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div class="max-w-2xl">
+                    <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-harvest-300 mb-3">
+                        <span class="w-8 h-0.5 bg-harvest-400 rounded-full"></span>
+                        Catálogo Agropecuario
+                    </p>
                     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight" style="font-family: var(--font-display);">
                         {{ $activeCategory ? $activeCategory->name : 'Catálogo de Productos' }}
                     </h1>
@@ -64,8 +68,8 @@
             {{-- Sidebar de filtros --}}
             <aside class="lg:col-span-3 space-y-6">
                 {{-- Categorías --}}
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 mb-3">Categorías</h2>
+                <div class="bg-white rounded-2xl border border-sand-200 p-5 shadow-xs">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-earth-600 mb-3">Categorías</h2>
                     <ul class="space-y-1">
                         <li>
                             <a href="{{ route('shop.index', array_filter(['q' => $search, 'marca' => $brand, 'destacados' => $featuredOnly ? 1 : null, 'orden' => $sort !== 'orden' ? $sort : null])) }}"
@@ -88,7 +92,7 @@
                 </div>
 
                 {{-- Filtros adicionales --}}
-                <form method="GET" action="{{ $activeCategory ? route('shop.category', $activeCategory->slug) : route('shop.index') }}" class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-5">
+                <form method="GET" action="{{ $activeCategory ? route('shop.category', $activeCategory->slug) : route('shop.index') }}" class="bg-white rounded-2xl border border-sand-200 p-5 shadow-xs space-y-5">
                     @if ($search)
                         <input type="hidden" name="q" value="{{ $search }}">
                     @endif
@@ -96,7 +100,7 @@
                         <input type="hidden" name="orden" value="{{ $sort }}">
                     @endif
 
-                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">Filtrar</h2>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-earth-600">Filtrar</h2>
 
                     @if ($brands->isNotEmpty())
                         <div>
@@ -132,7 +136,7 @@
             {{-- Grid de productos --}}
             <div class="lg:col-span-9">
                 {{-- Barra superior de resultados y orden --}}
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 bg-white rounded-2xl border border-slate-200/80 px-5 py-3.5 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 bg-white rounded-2xl border border-sand-200 px-5 py-3.5 shadow-xs">
                     <p class="text-sm text-slate-600">
                         Mostrando <span class="font-semibold text-slate-900">{{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }}</span>
                         de <span class="font-semibold text-slate-900">{{ $products->total() }}</span> productos
@@ -176,7 +180,7 @@
                 @else
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                         @foreach ($products as $product)
-                            <article class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-200 transition flex flex-col">
+                            <article class="group bg-white rounded-2xl border border-sand-200 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-300 transition flex flex-col">
                                 <a href="{{ route('shop.show', $product->slug) }}" class="relative block aspect-[4/3] bg-slate-100 overflow-hidden">
                                     @if ($product->image)
                                         <img

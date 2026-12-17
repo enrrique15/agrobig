@@ -5,7 +5,7 @@
 
 @section('content')
     {{-- Header --}}
-    <section class="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white">
+    <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
             <nav class="text-xs font-medium text-emerald-200 flex items-center gap-2 mb-4">
                 <a href="{{ route('home') }}" class="hover:text-white transition">Inicio</a>
@@ -14,9 +14,10 @@
             </nav>
 
             <div class="max-w-2xl">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/20 mb-3">
+                <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-harvest-300 mb-3">
+                    <span class="w-8 h-0.5 bg-harvest-400 rounded-full"></span>
                     Soluciones Especializadas
-                </span>
+                </p>
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style="font-family: var(--font-display);">
                     Nuestros Servicios
                 </h1>
@@ -44,7 +45,7 @@
         @else
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                 @foreach ($services as $service)
-                    <article class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-200 transition flex flex-col">
+                    <article class="group bg-white rounded-2xl border border-sand-200 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-300 transition flex flex-col">
                         <a href="{{ route('services.show', $service->slug) }}" class="relative block aspect-[16/10] bg-slate-100 overflow-hidden">
                             @if ($service->featured_image)
                                 <img
@@ -62,7 +63,7 @@
                             @endif
 
                             @if ($service->is_featured)
-                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950 shadow-xs">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide bg-emerald-600 text-white shadow-xs">
                                     Destacado
                                 </span>
                             @endif

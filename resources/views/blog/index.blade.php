@@ -5,9 +5,9 @@
 
 @section('content')
     {{-- Cabecera editorial --}}
-    <section class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white">
+    <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-            <nav class="text-xs font-medium text-emerald-300 flex items-center gap-2 mb-4">
+            <nav class="text-xs font-medium text-emerald-200 flex items-center gap-2 mb-4">
                 <a href="{{ route('home') }}" class="hover:text-white transition">Inicio</a>
                 <span>/</span>
                 <a href="{{ route('blog.index') }}" class="hover:text-white transition">Blog</a>
@@ -19,9 +19,10 @@
 
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div class="max-w-2xl">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/20 mb-3">
+                    <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-harvest-300 mb-3">
+                        <span class="w-8 h-0.5 bg-harvest-400 rounded-full"></span>
                         Blog &amp; Guías Técnicas
-                    </span>
+                    </p>
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style="font-family: var(--font-display);">
                         {{ $activeCategory ? $activeCategory->name : 'Conocimiento para el campo' }}
                     </h1>
@@ -54,12 +55,12 @@
             @if ($categories->isNotEmpty())
                 <div class="mt-8 flex flex-wrap items-center gap-2">
                     <a href="{{ route('blog.index') }}"
-                       class="px-4 py-1.5 rounded-full text-xs font-semibold transition {{ ! $activeCategory && ! $tag ? 'bg-emerald-500 text-white shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20' }}">
+                       class="px-4 py-1.5 rounded-full text-xs font-bold transition {{ ! $activeCategory && ! $tag ? 'bg-harvest-500 text-emerald-950 shadow-sm' : 'bg-white/10 text-emerald-100 hover:bg-white/20' }}">
                         Todos
                     </a>
                     @foreach ($categories as $category)
                         <a href="{{ route('blog.category', $category->slug) }}"
-                           class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition {{ $activeCategory?->id === $category->id ? 'bg-emerald-500 text-white shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20' }}">
+                           class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition {{ $activeCategory?->id === $category->id ? 'bg-harvest-500 text-emerald-950 shadow-sm' : 'bg-white/10 text-emerald-100 hover:bg-white/20' }}">
                             <span>{{ $category->name }}</span>
                             <span class="opacity-75">({{ $category->posts_count }})</span>
                         </a>
@@ -91,7 +92,7 @@
 
         {{-- Artículo destacado --}}
         @if ($featuredPost)
-            <article class="mb-12 group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-lg transition grid grid-cols-1 lg:grid-cols-12">
+            <article class="mb-12 group bg-white rounded-3xl border border-sand-200 overflow-hidden shadow-xs hover:shadow-lg transition grid grid-cols-1 lg:grid-cols-12">
                 <a href="{{ route('blog.show', $featuredPost->slug) }}" class="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto bg-slate-100 overflow-hidden">
                     @if ($featuredPost->featured_image)
                         <img
@@ -106,7 +107,7 @@
                             </svg>
                         </div>
                     @endif
-                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-amber-950 shadow-xs">
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-xs">
                         Artículo destacado
                     </span>
                 </a>
@@ -167,7 +168,7 @@
         @elseif ($posts->isNotEmpty())
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                 @foreach ($posts as $post)
-                    <article class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-200 transition flex flex-col">
+                    <article class="group bg-white rounded-2xl border border-sand-200 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-300 transition flex flex-col">
                         <a href="{{ route('blog.show', $post->slug) }}" class="relative block aspect-[16/10] bg-slate-100 overflow-hidden">
                             @if ($post->featured_image)
                                 <img

@@ -35,6 +35,17 @@
     --color-earth-800: #542c15;
     --color-earth-900: #462514;
     --color-earth-950: #281308;
+
+    /* Neutros cálidos (arena/crema) para dar calidez en lugar de gris frío */
+    --color-sand-50: #f8f5ef;
+    --color-sand-100: #f1ebe0;
+    --color-sand-200: #e4dac8;
+
+    /* Acento cálido trigo/cosecha para detalles puntuales */
+    --color-harvest-300: #f2cf78;
+    --color-harvest-400: #e5b84b;
+    --color-harvest-500: #d99b26;
+    --color-harvest-600: #b87e17;
 }
 
 /* Rich HTML content styling for Filament RichEditor fields */

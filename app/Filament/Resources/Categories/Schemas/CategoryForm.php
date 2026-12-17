@@ -31,7 +31,7 @@ class CategoryForm
                             ->default(CategoryType::PRODUCT->value)
                             ->required()
                             ->live()
-                            ->afterStateUpdated(fn (callable $set) => $set('parent_id', null)),
+                            ->afterStateUpdated(fn(callable $set) => $set('parent_id', null)),
                         Select::make('parent_id')
                             ->label('Categoría padre (opcional)')
                             ->relationship(
@@ -45,7 +45,7 @@ class CategoryForm
 
                                     return $query
                                         ->where('type', $typeValue)
-                                        ->when($record, fn (Builder $q) => $q->where('id', '!=', $record->id))
+                                        ->when($record, fn(Builder $q) => $q->where('id', '!=', $record->id))
                                         ->orderBy('sort_order')
                                         ->orderBy('name');
                                 },
@@ -83,12 +83,19 @@ class CategoryForm
                             ->label('Descripción')
                             ->rows(3)
                             ->columnSpanFull(),
+                        TextInput::make('sort_order')
+                            ->label('Orden')
+                            ->numeric()
+                            ->default(0)
+                            ->helperText('Menor número aparece primero en el menú y la tienda.'),
                         Toggle::make('is_active')
                             ->label('Activa')
-                            ->default(true),
+                            ->default(true)
+                            ->inline(false),
                         Toggle::make('is_featured')
                             ->label('Destacada')
-                            ->default(false),
+                            ->default(false)
+                            ->inline(false),
                     ]),
 
                 Section::make('Imagen')

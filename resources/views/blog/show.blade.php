@@ -37,8 +37,8 @@
             {{-- Sidebar a la izquierda --}}
             <aside class="lg:col-span-4 order-2 lg:order-1 space-y-6 lg:sticky lg:top-24">
                 {{-- Buscador del blog --}}
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 mb-3">Buscar en el blog</h2>
+                <div class="bg-white rounded-2xl border border-sand-200 p-5 shadow-xs">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-earth-600 mb-3">Buscar en el blog</h2>
                     <form method="GET" action="{{ route('blog.index') }}">
                         <div class="relative">
                             <input
@@ -56,8 +56,8 @@
 
                 {{-- Categorías del blog --}}
                 @if ($categories->isNotEmpty())
-                    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-                        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 mb-3">Categorías</h2>
+                    <div class="bg-white rounded-2xl border border-sand-200 p-5 shadow-xs">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-earth-600 mb-3">Categorías</h2>
                         <ul class="space-y-1">
                             @foreach ($categories as $category)
                                 <li>
@@ -76,8 +76,8 @@
 
                 {{-- Artículos recientes --}}
                 @if ($recentPosts->isNotEmpty())
-                    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-                        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 mb-4">Artículos recientes</h2>
+                    <div class="bg-white rounded-2xl border border-sand-200 p-5 shadow-xs">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-earth-600 mb-4">Artículos recientes</h2>
                         <div class="space-y-4">
                             @foreach ($recentPosts as $recent)
                                 <a href="{{ route('blog.show', $recent->slug) }}" class="group flex items-start gap-3">
@@ -106,20 +106,21 @@
                 @endif
 
                 {{-- CTA Tienda --}}
-                <div class="rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-900 p-6 text-white shadow-sm">
+                <div class="rounded-2xl bg-emerald-950 p-6 text-white shadow-md">
+                    <p class="text-xs font-bold uppercase tracking-wider text-harvest-400 mb-1.5">Catálogo Agrobig</p>
                     <h3 class="font-bold text-lg" style="font-family: var(--font-display);">¿Buscas insumos para tu cultivo?</h3>
-                    <p class="text-sm text-emerald-100/90 mt-1.5 leading-relaxed">
+                    <p class="text-sm text-emerald-100/85 mt-1.5 leading-relaxed">
                         Explora nuestro catálogo completo de productos y consulta directamente con un asesor.
                     </p>
                     <a href="{{ route('shop.index') }}"
-                       class="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-900 text-sm font-bold hover:bg-emerald-50 transition">
+                       class="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-500 transition">
                         Ir a la tienda &rarr;
                     </a>
                 </div>
             </aside>
 
             {{-- Contenido del artículo --}}
-            <article class="lg:col-span-8 order-1 lg:order-2 bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 lg:p-10">
+            <article class="lg:col-span-8 order-1 lg:order-2 bg-white rounded-3xl border border-sand-200 shadow-xs p-6 sm:p-8 lg:p-10">
                 {{-- 1. Primero el título --}}
                 <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight" style="font-family: var(--font-display);">
                     {{ $post->title }}
@@ -221,7 +222,7 @@
                 <h2 class="text-2xl font-bold text-slate-900 mb-6" style="font-family: var(--font-display);">Artículos relacionados</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach ($relatedPosts as $related)
-                        <article class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-200 transition flex flex-col">
+                        <article class="group bg-white rounded-2xl border border-sand-200 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-300 transition flex flex-col">
                             <a href="{{ route('blog.show', $related->slug) }}" class="block aspect-[16/10] bg-slate-100 overflow-hidden">
                                 @if ($related->featured_image)
                                     <img

@@ -28,9 +28,10 @@
                 <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16">
                     <div class="max-w-2xl">
                         @if ($slide->badge)
-                        <span class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-white/95 text-emerald-800 shadow-xs mb-4">
+                        <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-harvest-300 mb-4">
+                            <span class="w-8 h-0.5 bg-harvest-400 rounded-full"></span>
                             {{ $slide->badge }}
-                        </span>
+                        </p>
                         @endif
 
                         <h1 class="text-5xl sm:text-5xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-white" style="font-family: var(--font-display);">
@@ -264,7 +265,7 @@
     </div>
 
     {{-- Consulta de precios al por mayor --}}
-    <div class="mt-6 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-6 text-center">
+    <div class="mt-6 rounded-2xl bg-sand-100 border border-sand-200 p-6 text-center">
         <p class="text-sm sm:text-base font-medium text-slate-700 max-w-2xl mx-auto">
             Si necesitas saber los precios al por mayor, puedes contactarnos haciendo clic en el siguiente botón.
         </p>
@@ -334,13 +335,13 @@
 </section>
 @endif
 {{-- Quiénes somos --}}
-<section class="bg-slate-50 border-b border-slate-200/80 py-16 lg:py-20">
+<section class="bg-sand-100/80 border-y border-sand-200 py-16 lg:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {{-- Primera columna: Eslogan, Título, Contenido y Botón --}}
             <div class="lg:col-span-6 space-y-5">
-                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-earth-600">
+                    <span class="w-8 h-0.5 bg-earth-600 rounded-full"></span>
                     Compartiremos tu crecimiento
                 </p>
 
@@ -357,18 +358,18 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-3 gap-4 pt-2 border-t border-slate-200/80">
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-sand-200">
                     <div>
-                        <span class="block text-xl sm:text-2xl font-extrabold text-emerald-700" style="font-family: var(--font-display);">2019</span>
-                        <span class="text-xs text-slate-500">Año de fundación</span>
+                        <span class="block text-xl sm:text-2xl font-extrabold text-earth-600" style="font-family: var(--font-display);">2019</span>
+                        <span class="text-xs text-slate-600">Año de fundación</span>
                     </div>
                     <div>
                         <span class="block text-xl sm:text-2xl font-extrabold text-emerald-700" style="font-family: var(--font-display);">+350</span>
-                        <span class="text-xs text-slate-500">Agricultores satisfechos</span>
+                        <span class="text-xs text-slate-600">Agricultores satisfechos</span>
                     </div>
                     <div>
                         <span class="block text-xl sm:text-2xl font-extrabold text-emerald-700" style="font-family: var(--font-display);">100%</span>
-                        <span class="text-xs text-slate-500">Empresa boliviana</span>
+                        <span class="text-xs text-slate-600">Empresa boliviana</span>
                     </div>
                 </div>
 
@@ -391,8 +392,7 @@
                 : 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80';
                 @endphp
                 <div class="relative">
-                    <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-emerald-500/20 to-teal-400/10 blur-xl pointer-events-none"></div>
-                    <div class="relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-lg bg-slate-200 aspect-[4/3] lg:aspect-[4/5]">
+                    <div class="relative rounded-2xl overflow-hidden border border-sand-200 shadow-lg bg-slate-200 aspect-[4/3] lg:aspect-[4/5]">
                         <img
                             src="{{ $aboutImage }}"
                             alt="AgroBig DATA - Confía en nuestra experiencia"
@@ -491,7 +491,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {{-- Eslogan, título y contenido --}}
             <div class="lg:col-span-8 space-y-4">
-                <p class="inline-flex items-center px-3.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider text-emerald-900 bg-white/95 shadow-xs">
+                <p class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-harvest-300">
+                    <span class="w-8 h-0.5 bg-harvest-400 rounded-full"></span>
                     Tenemos el fertilizante que un cultivo necesita
                 </p>
 
@@ -507,7 +508,7 @@
             {{-- Bloque CTA de asesoría --}}
             <div class="lg:col-span-4">
                 <div class="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md p-6 sm:p-7 text-center lg:text-left shadow-xl shadow-slate-950/20">
-                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Atención personalizada</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-harvest-400">Atención personalizada</p>
                     <h3 class="mt-1.5 text-xl sm:text-2xl font-bold text-white" style="font-family: var(--font-display);">
                         ¿Necesitas asesoría?
                     </h3>
